@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS tea_business_reset_backup (
+  reset_id VARCHAR(80) NOT NULL PRIMARY KEY,
+  revision BIGINT NOT NULL,
+  state_json LONGTEXT NOT NULL,
+  voucher_json LONGTEXT NOT NULL,
+  snapshot_sha256 CHAR(64) NOT NULL,
+  created_by VARCHAR(64) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,5 +1,6 @@
 # Activate together with druid: --spring.profiles.active=druid,tea
 tea:
+  settlement-maintenance-enabled: ${TEA_SETTLEMENT_MAINTENANCE_ENABLED:false}
   engine-url: ${TEA_ENGINE_URL:http://127.0.0.1:8091/execute}
   engine-secret: ${TEA_ENGINE_SECRET:}
 ruoyi:

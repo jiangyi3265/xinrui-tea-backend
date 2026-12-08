@@ -1,9 +1,19 @@
 -- Additive migration. Run only after the RuoYi schema exists.
 -- Never import ry_20250522.sql into an existing database (it drops tables).
+CREATE TABLE IF NOT EXISTS tea_business_document (
+  id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  document_json JSON NOT NULL
+) ENGINE=InnoDB;
+CREATE TABLE IF NOT EXISTS tea_business_blob (
+  sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  data_url LONGTEXT CHARACTER SET ascii NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS tea_business_state (
   id BIGINT PRIMARY KEY,
   state_json LONGTEXT NOT NULL,
   revision BIGINT NOT NULL DEFAULT 0,
+  engine_snapshot VARCHAR(100) NULL,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CHECK (JSON_VALID(state_json))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
